@@ -1,0 +1,256 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource/ibm-plex-sans-arabic/400.css";
+@import "@fontsource/ibm-plex-sans-arabic/500.css";
+@import "@fontsource/ibm-plex-sans-arabic/600.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* shadcn/ui neutral theme, kept monochrome: quiet greys, thin borders,
+   black (light) or near-white (dark) as the one strong colour. */
+@theme inline {
+  --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-field: var(--field);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-brand-mark: var(--brand-mark);
+  --color-skeleton: var(--skeleton);
+  --color-skeleton-shine: var(--skeleton-shine);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-page-in: page-in var(--duration-slow) var(--ease-out-soft) both;
+}
+
+:root {
+  --radius: 0.625rem;
+  /* Monochrome: black, white and greys. Colour appears only where it
+     carries meaning (status), and stays muted there. */
+  /* The page is a light grey and cards are white, so cards never melt into
+     it; summary tiles take the darker --surface grey (docs/ui-guidelines 5.1). */
+  --background: oklch(0.97 0 0);
+  --foreground: oklch(0.18 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0 0);
+  --primary: oklch(0.2 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.95 0 0);
+  --secondary-foreground: oklch(0.2 0 0);
+  --muted: oklch(0.95 0 0);
+  --muted-foreground: oklch(0.5 0 0);
+  --accent: oklch(0.94 0 0);
+  --accent-foreground: oklch(0.2 0 0);
+  --destructive: oklch(0.52 0.13 27);
+  --success: oklch(0.5 0.07 155);
+  --warning: oklch(0.55 0.08 75);
+  --border: oklch(0.905 0 0);
+  --input: oklch(0.885 0 0);
+  /* Form-field borders meet WCAG 1.4.11 (3:1 against the page). */
+  --field: oklch(0.62 0 0);
+  --ring: oklch(0.6 0 0);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.3 0 0);
+  --sidebar-primary: oklch(0.2 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.95 0 0);
+  --sidebar-accent-foreground: oklch(0.2 0 0);
+  --sidebar-border: oklch(0.912 0 0);
+  --sidebar-ring: oklch(0.6 0 0);
+  --brand-mark: oklch(0.2 0 0);
+  --skeleton: oklch(0.935 0 0);
+  --skeleton-shine: oklch(0.97 0 0);
+  --surface: oklch(0.93 0 0);
+  --surface-foreground: oklch(0.18 0 0);
+}
+
+.dark {
+  --background: oklch(0.13 0 0);
+  --foreground: oklch(0.95 0 0);
+  --card: oklch(0.195 0 0);
+  --card-foreground: oklch(0.95 0 0);
+  --popover: oklch(0.215 0 0);
+  --popover-foreground: oklch(0.95 0 0);
+  --primary: oklch(0.93 0 0);
+  --primary-foreground: oklch(0.18 0 0);
+  --secondary: oklch(0.255 0 0);
+  --secondary-foreground: oklch(0.95 0 0);
+  --muted: oklch(0.245 0 0);
+  --muted-foreground: oklch(0.7 0 0);
+  --accent: oklch(0.27 0 0);
+  --accent-foreground: oklch(0.95 0 0);
+  --destructive: oklch(0.64 0.12 25);
+  --success: oklch(0.7 0.07 155);
+  --warning: oklch(0.76 0.08 80);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+  --field: oklch(1 0 0 / 35%);
+  --ring: oklch(0.6 0 0);
+  --sidebar: oklch(0.155 0 0);
+  --sidebar-foreground: oklch(0.88 0 0);
+  --sidebar-primary: oklch(0.93 0 0);
+  --sidebar-primary-foreground: oklch(0.18 0 0);
+  --sidebar-accent: oklch(0.25 0 0);
+  --sidebar-accent-foreground: oklch(0.95 0 0);
+  --sidebar-border: oklch(1 0 0 / 9%);
+  --sidebar-ring: oklch(0.6 0 0);
+  --brand-mark: oklch(0.86 0 0);
+  --skeleton: oklch(0.23 0 0);
+  --skeleton-shine: oklch(0.28 0 0);
+  --surface: oklch(0.255 0 0);
+  --surface-foreground: oklch(0.95 0 0);
+}
+
+/* Floating surfaces (the Files card): one charcoal grey in both themes, so the
+   card reads clearly against the light page and the near-black dark page
+   alike. Everything inside picks up these tokens, so buttons, badges and
+   fields stay readable without per-component colours. */
+.surface-floating {
+  --background: oklch(0.3 0 0);
+  --foreground: oklch(0.97 0 0);
+  --popover: oklch(0.3 0 0);
+  --popover-foreground: oklch(0.97 0 0);
+  --card: oklch(0.355 0 0);
+  --card-foreground: oklch(0.97 0 0);
+  --primary: oklch(0.95 0 0);
+  --primary-foreground: oklch(0.2 0 0);
+  --secondary: oklch(0.4 0 0);
+  --secondary-foreground: oklch(0.97 0 0);
+  --muted: oklch(0.255 0 0);
+  --muted-foreground: oklch(0.8 0 0);
+  --accent: oklch(0.42 0 0);
+  --accent-foreground: oklch(0.97 0 0);
+  --destructive: oklch(0.77 0.11 25);
+  --success: oklch(0.78 0.07 155);
+  --warning: oklch(0.8 0.08 80);
+  --border: oklch(1 0 0 / 16%);
+  --input: oklch(1 0 0 / 20%);
+  --field: oklch(1 0 0 / 50%);
+  --ring: oklch(0.75 0 0);
+  color-scheme: dark;
+}
+
+/* One motion vocabulary for the whole app. Components use these instead of
+   their own timings so the sidebar, menus, pages and skeletons feel alike. */
+:root {
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 340ms;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Staggered entrance for lists and card grids: children rise in order. */
+.stagger > * {
+  animation: page-in var(--duration-slow) var(--ease-out-soft) both;
+}
+.stagger > :nth-child(2) { animation-delay: 40ms; }
+.stagger > :nth-child(3) { animation-delay: 80ms; }
+.stagger > :nth-child(4) { animation-delay: 120ms; }
+.stagger > :nth-child(5) { animation-delay: 160ms; }
+.stagger > :nth-child(n + 6) { animation-delay: 200ms; }
+
+/* The floating cards (Files, the assistant) stay above a page transition:
+   each is its own layer that does not move, drawn over the page and over the
+   titles that morph between pages, never faded or blurred with the page. */
+.floating-card-files {
+  view-transition-name: floating-files;
+  view-transition-class: floating-card;
+}
+.floating-card-assistant {
+  view-transition-name: floating-assistant;
+  view-transition-class: floating-card;
+}
+::view-transition-group(*.floating-card) {
+  z-index: 2;
+}
+
+/* The sidebar is sized to fit a laptop screen; on a very short window it can
+   still scroll (wheel, keys), but never shows a second scrollbar beside the page's. */
+[data-sidebar="content"] {
+  scrollbar-width: none;
+}
+[data-sidebar="content"]::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* Page transitions, morphs and the theme wipe are view transitions: with
+     no animations on their layers, pages and themes simply swap. */
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
