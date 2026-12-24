@@ -6,7 +6,7 @@ name: selah
 
 services:
   db:
-    image: pgvector/pgvector:0.8.7-pg16-trixie
+    image: pgvector/pgvector:1.0.0-pg16-trixie
     environment:
       POSTGRES_DB: selah
       POSTGRES_USER: postgres
